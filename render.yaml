@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: dropvideo-media
+    runtime: docker
+    # Paths are relative to the repository root. If media-service is its own repo, use ./Dockerfile and .
+    dockerfilePath: ./media-service/Dockerfile
+    dockerContext: ./media-service
+    plan: starter
+    healthCheckPath: /v1/health
+    autoDeploy: true
+    envVars:
+      - key: MEDIA_SERVICE_TOKEN
+        generateValue: true
+      - key: MAX_SOURCE_MB
+        value: "300"
+      - key: MAX_OUTPUT_MB
+        value: "48"
+      - key: MAX_DURATION_SECONDS
+        value: "1800"
+      - key: MAX_CONCURRENT_JOBS
+        value: "2"
+      - key: JOB_TTL_MINUTES
+        value: "30"
+      - key: ENABLED_PLATFORMS
+        value: "youtube,vimeo,soundcloud,dailymotion,twitch"
